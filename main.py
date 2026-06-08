@@ -4586,7 +4586,7 @@ class WarpInstaller:
             self.install_linux_package()
             return
 
-        self.download_thread = DownloadWorker(self.download_url, parent=self)
+        self.download_thread = DownloadWorker(self.download_url)
         self.progress_dialog = QProgressDialog(
             self.tr("Downloading WARP..."),
             self.tr("Cancel"),
@@ -4649,7 +4649,7 @@ class WarpInstaller:
 
     def _fallback_windows_prompt(self):
         if self.download_url:
-            self.download_thread = DownloadWorker(self.download_url, parent=self)
+            self.download_thread = DownloadWorker(self.download_url)
             self.progress_dialog = QProgressDialog(
                 self.tr("Downloading WARP (MSI fallback)..."),
                 self.tr("Cancel"),
