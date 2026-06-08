@@ -201,6 +201,16 @@ jobs:
             --noupx \
             main.py
 
+      - name: Verify architecture (arm64)
+        run: |
+          BIN="dist/PyWarp.app/Contents/MacOS/PyWarp"
+          ARCHS=$(lipo -archs "$BIN")
+          echo "Built architecture(s): $ARCHS"
+          if [ "$ARCHS" != "arm64" ]; then
+            echo "::error::Expected arm64 binary but got '$ARCHS'"
+            exit 1
+          fi
+
       - name: Create DMG
         run: |
           hdiutil create \
@@ -220,7 +230,7 @@ jobs:
   # MACOS INTEL
   # -------------------------
   build-macos-intel:
-    runs-on: macos-14
+    runs-on: macos-15-intel
     needs: validate
     steps:
       - uses: actions/checkout@v5
@@ -252,6 +262,16 @@ jobs:
             --workpath=build \
             --noupx \
             main.py
+
+      - name: Verify architecture (x86_64)
+        run: |
+          BIN="dist/PyWarp.app/Contents/MacOS/PyWarp"
+          ARCHS=$(lipo -archs "$BIN")
+          echo "Built architecture(s): $ARCHS"
+          if [ "$ARCHS" != "x86_64" ]; then
+            echo "::error::Expected x86_64 binary but got '$ARCHS'"
+            exit 1
+          fi
 
       - name: Create DMG
         run: |
